@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<title>Moogung Phone</title>
+<style>
+:root{--ink:#172033;--muted:#778096;--glass:rgba(255,255,255,.72);--line:rgba(255,255,255,.45);--accent:#8da9d6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 15%,#b9c9db 0,#73839c 34%,#222b3d 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);display:flex;justify-content:center;align-items:center;padding:18px}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.phone{width:min(390px,100%);height:min(844px,calc(100dvh - 36px));min-height:600px;border:8px solid #11151d;border-radius:48px;overflow:hidden;position:relative;background:#e9eef6;box-shadow:0 30px 80px #080d18aa, inset 0 0 0 1px #ffffff55}
+.screen{height:100%;position:relative;overflow:hidden;background:linear-gradient(150deg,#e7edf5,#cbd7e7 60%,#b9c8dc)}
+.status{height:35px;padding:10px 23px 0;display:flex;justify-content:space-between;font-size:12px;font-weight:700;position:relative;z-index:5;color:#182338}
+.status .right{letter-spacing:2px}
+.lock,.home{position:absolute;inset:0;padding:45px 22px 28px}
+.lock{color:white;text-align:center;background:linear-gradient(160deg,#283c56aa,#0d172bbd),url('images/wallpaper.jpg') center/cover}
+.lock:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,#b8d4f244,transparent 55%)}
+.lock>*{position:relative}.lock-date{margin-top:75px;font-size:17px;font-weight:600;letter-spacing:.4px}.lock-time{font-size:76px;line-height:1.1;font-weight:250;letter-spacing:-4px;margin-top:4px}.lock-note{margin-top:14px;font-size:13px;color:#ffffffc9}.unlock{margin-top:230px;border:1px solid #ffffff88;background:#ffffff22;color:white;border-radius:24px;padding:12px 24px;backdrop-filter:blur(12px)}
+.home{display:none;padding-top:58px;background:linear-gradient(155deg,#e7edf5dd,#b9c9dbee),url('images/wallpaper.jpg') center/cover}
+.home-title{font-size:22px;font-weight:700;margin:4px 2px 18px}.home-sub{font-size:12px;color:#56647b;margin:-12px 2px 20px}
+.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 10px}
+.app{border:0;background:transparent;color:#253149;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:600;min-width:0}
+.app-icon{width:57px;height:57px;border-radius:17px;display:grid;place-items:center;font-size:27px;background:linear-gradient(145deg,#ffffff,#dce5f2);box-shadow:0 5px 12px #34445c2b,inset 0 1px #fff}
+.dock{position:absolute;bottom:26px;left:15px;right:15px;padding:12px 9px;border-radius:25px;background:#ffffff70;backdrop-filter:blur(18px);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.dock .app-icon{width:51px;height:51px}
+.home-indicator{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:110px;height:4px;border-radius:9px;background:#202a3c88}
+.app-view{display:none;position:absolute;inset:0;background:#f4f6fa;padding:48px 17px 30px;overflow:auto;z-index:10}
+.app-head{display:flex;align-items:center;gap:12px;margin:5px 0 18px}.back{border:0;background:#e2e9f3;border-radius:12px;padding:8px 12px;color:#34435b}.app-head h2{font-size:22px;margin:0}
+.panel{background:white;border:1px solid #e7ebf2;border-radius:17px;padding:14px;margin:10px 0;box-shadow:0 4px 14px #2538580b}
+.muted{color:#778096;font-size:12px}.field{width:100%;border:1px solid #dce3ed;border-radius:12px;padding:11px;background:#fff;color:#172033;margin:6px 0}.action{border:0;background:#425d83;color:white;border-radius:12px;padding:10px 14px;margin:5px 3px 5px 0}.soft{background:#e7edf6;color:#31425e}
+textarea.field{min-height:130px;resize:vertical}.msg{background:#e4edfa;border-radius:15px 15px 4px 15px;padding:10px 12px;margin:8px 0 8px auto;max-width:85%;width:max-content}.msg.them{background:white;border-radius:15px 15px 15px 4px;margin:8px auto 8px 0}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.photo-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#dce4ef}
+.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px}.day-grid span{padding:8px 0;border-radius:9px;background:#fff}.day-grid .today{background:#425d83;color:white}
+.feed-image{height:210px;border-radius:13px;background:linear-gradient(135deg,#b9c9dc,#647b9b);display:grid;place-items:center;color:white;font-size:44px}
+.song{display:flex;align-items:center;gap:12px}.album{width:65px;height:65px;border-radius:14px;background:linear-gradient(135deg,#9fb5d4,#445b7b);display:grid;place-items:center;color:white;font-size:25px}
+.vault{background:#182235;color:#eef3fb}.vault .field{background:#26344b;border-color:#43516a;color:white}
+.letter{font-family:Georgia,serif;line-height:1.8;background:#fffaf0}
+.toast{position:absolute;bottom:75px;left:50%;transform:translateX(-50%);background:#172033;color:white;padding:9px 15px;border-radius:18px;font-size:12px;display:none;z-index:30;white-space:nowrap}
+@media(max-height:680px){.lock-date{margin-top:40px}.unlock{margin-top:140px}.home{padding-top:45px}.app-grid{gap:12px 8px}}
+</style>
+</head>
+<body>
+<div class="phone">
+ <div class="screen">
+  <div class="status"><span id="status-time">9:41</span><span class="right">●●●  ▰</span></div>
+  <section class="lock" id="lock">
+   <div class="lock-date" id="lock-date">12월 10일 목요일</div>
+   <div class="lock-time" id="lock-time">9:41</div>
+   <div class="lock-note">무궁님에게 도착한 작은 세계</div>
+   <button class="unlock" onclick="unlockPhone()">위로 밀어 열기　⌃</button>
+  </section>
+  <section class="home" id="home">
+   <div class="home-title">안녕, 무궁님</div><div class="home-sub" id="home-date">오늘도 좋은 하루</div>
+   <div class="app-grid" id="app-grid"></div>
+   <div class="dock" id="dock"></div>
+  </section>
+  <section class="app-view" id="app-view"></section>
+  <div class="toast" id="toast"></div>
+  <div class="home-indicator" onclick="goHome()"></div>
+ </div>
+</div>
+<script>
+const apps=[
+ ['photos','사진','🌄'],['messages','메시지','💬'],['notes','메모','📝'],['calendar','캘린더','📅'],
+ ['instagram','Instagram','📷'],['music','음악','🎵'],['favorites','즐겨찾기','⭐'],['vault','비밀 보관함','🔒'],['letters','편지','💌']
+];
+let activeApp=null, notes=JSON.parse(localStorage.getItem('mg_notes')||'[]'), messages=JSON.parse(localStorage.getItem('mg_messages')||'[]'), letters=JSON.parse(localStorage.getItem('mg_letters')||'[]'), photos=JSON.parse(localStorage.getItem('mg_photos')||'[]');
+const $=id=>document.getElementById(id);
+function dateText(){const d=new Date();return `${d.getMonth()+1}월 ${d.getDate()}일 ${['일요일','월요일','화요일','수요일','목요일','금요일','토요일'][d.getDay()]}`}
+function tick(){const d=new Date(),t=d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false});$('lock-time').textContent=t;$('status-time').textContent=t;$('lock-date').textContent=dateText();$('home-date').textContent=dateText()}
+tick();setInterval(tick,30000);
+function buildApps(){const grid=$('app-grid'),dock=$('dock');apps.forEach((a,i)=>{const b=document.createElement('button');b.className='app';b.innerHTML=`<span class="app-icon">${a[2]}</span><span>${a[1]}</span>`;b.onclick=()=>openApp(a[0]);(i<4?grid:dock).appendChild(b)})}
+buildApps();
+function unlockPhone(){$('lock').style.display='none';$('home').style.display='block'}
+function goHome(){$('app-view').style.display='none';$('home').style.display='block';activeApp=null}
+function toast(s){const t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
+function openApp(id){activeApp=id;$('home').style.display='none';$('app-view').style.display='block';renderApp()}
+function shell(title,body,extra=''){return `<div class="app-head"><button class="back" onclick="goHome()">‹ 홈</button><h2>${title}</h2></div>${extra}${body}`}
+function renderApp(){const v=$('app-view');let body='',title='';
+switch(activeApp){
+case 'photos': title='사진';body=`<div class="panel"><b>나의 사진</b><p class="muted">사진을 추가하면 이 기기에 미리 표시돼. 나중에 GitHub images 폴더에 올린 사진은 웹사이트 코드에서 연결할 수 있어.</p><input class="field" type="file" accept="image/*" multiple onchange="addPhotos(this.files)"></div><div class="photo-grid">${photos.map(p=>`<img src="${p}" alt="추가한 사진">`).join('')}</div>${photos.length?'':`<div class="panel muted">아직 사진이 없어. 사진을 추가해 봐!</div>`}`;break;
+case 'messages': title='메시지';body=`<div class="panel"><div class="muted">무궁님과의 대화</div>${messages.map(m=>`<div class="msg">${escapeHtml(m)}</div>`).join('')||'<div class="msg them">여기에 우리 대화가 쌓일 거야. ☁️</div>'}<input id="msg-input" class="field" placeholder="iMessage"><button class="action" onclick="sendMessage()">보내기 ↑</button></div>`;break;
+case 'notes': title='메모';body=`<div class="panel"><b>새로운 메모</b><input id="note-title" class="field" placeholder="제목"><textarea id="note-body" class="field" placeholder="기억하고 싶은 내용을 적어줘"></textarea><button class="action" onclick="saveNote()">저장</button></div>${notes.map((n,i)=>`<div class="panel"><b>${escapeHtml(n.title||'제목 없음')}</b><p>${escapeHtml(n.body)}</p><button class="action soft" onclick="deleteNote(${i})">삭제</button></div>`).join('')}`;break;
+case 'calendar': title='캘린더';{let d=new Date(),first=new Date(d.getFullYear(),d.getMonth(),1).getDay(),days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();body=`<div class="panel"><b>${d.getFullYear()}년 ${d.getMonth()+1}월</b><div class="day-grid" style="margin-top:12px">${['일','월','화','수','목','금','토'].map(x=>`<span class="muted">${x}</span>`).join('')}${Array(first).fill('<span></span>').join('')}${Array.from({length:days},(_,i)=>`<span class="${i+1===d.getDate()?'today':''}">${i+1}</span>`).join('')}</div></div><div class="panel"><b>일정 메모</b><input id="event-input" class="field" placeholder="기억할 일정"><button class="action" onclick="saveEvent()">일정 저장</button><div id="events">${(JSON.parse(localStorage.getItem('mg_events')||'[]')).map(e=>`<p>• ${escapeHtml(e)}</p>`).join('')}</div></div>`}break;
+case 'instagram':title='Instagram';body=`<div class="panel"><b>moogung.archive</b><div class="feed-image">✦</div><p>♡　♡　♡</p><b>오늘의 작은 기록</b><p class="muted">무궁님의 가상 피드 공간이야.</p><input id="insta-caption" class="field" placeholder="사진에 남길 글"><button class="action" onclick="toast('기록했어!')">게시하기</button></div>`;break;
+case 'music':title='음악';body=`<div class="panel"><div class="song"><div class="album">♫</div><div><b>무궁님의 플레이리스트</b><div class="muted">아직 첫 번째 곡을 기다리는 중</div></div></div><hr style="border:0;border-top:1px solid #edf0f5;margin:18px 0"><button class="action" onclick="toast('음악 파일을 추가할 수 있도록 다음 단계에서 연결할게')">▶ 재생</button><p class="muted">음원 파일이나 스트리밍 링크를 나중에 연결할 수 있어.</p></div>`;break;
+case 'favorites':title='즐겨찾기';body=`<div class="panel"><b>소중한 바로가기</b><p><a href="https://github.com/e-luka/Moogung-phone" target="_blank">GitHub 저장소 ↗</a></p><input id="fav-name" class="field" placeholder="이름"><input id="fav-url" class="field" placeholder="https:// 주소"><button class="action" onclick="addFavorite()">추가하기</button><div id="fav-list">${(JSON.parse(localStorage.getItem('mg_favs')||'[]')).map(f=>`<p><a href="${escapeAttr(f.url)}" target="_blank">${escapeHtml(f.name)}</a></p>`).join('')}</div></div>`;break;
+case 'vault':title='비밀 보관함';body=`<div class="panel vault"><b>🔐 나만의 공간</b><p class="muted" style="color:#b8c5d8">간단한 PIN으로 여는 데모 보관함이야. 민감한 비밀번호나 중요한 개인정보는 저장하지 마.</p><input id="vault-pin" class="field" type="password" inputmode="numeric" maxlength="8" placeholder="PIN 설정 (처음엔 0000)"><button class="action" onclick="openVault()">열기</button><div id="vault-content"></div></div>`;break;
+case 'letters':title='편지';body=`<div class="panel letter"><b>To. 무궁님</b><p>이곳은 마음을 담아 편지를 모아두는 작은 우체통이야.</p><textarea id="letter-text" class="field" placeholder="전하고 싶은 말을 적어줘"></textarea><button class="action" onclick="saveLetter()">편지 보관하기</button></div>${letters.map((l,i)=>`<div class="panel letter"><b>편지 ${i+1}</b><p>${escapeHtml(l)}</p></div>`).join('')}`;break;
+}
+v.innerHTML=shell(title,body)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escapeAttr(s){return escapeHtml(s)}
+function addPhotos(files){[...files].forEach(f=>{const r=new FileReader();r.onload=()=>{photos.push(r.result);localStorage.setItem('mg_photos',JSON.stringify(photos));renderApp()};r.readAsDataURL(f)})}
+function sendMessage(){let x=$('msg-input');if(!x.value.trim())return;messages.push(x.value.trim());localStorage.setItem('mg_messages',JSON.stringify(messages));renderApp()}
+function saveNote(){let t=$('note-title').value,b=$('note-body').value;if(!t&&!b)return;notes.unshift({title:t,body:b});localStorage.setItem('mg_notes',JSON.stringify(notes));renderApp()}
+function deleteNote(i){notes.splice(i,1);localStorage.setItem('mg_notes',JSON.stringify(notes));renderApp()}
+function saveEvent(){let x=$('event-input');if(!x.value.trim())return;let a=JSON.parse(localStorage.getItem('mg_events')||'[]');a.push(x.value.trim());localStorage.setItem('mg_events',JSON.stringify(a));renderApp()}
+function addFavorite(){let n=$('fav-name').value,u=$('fav-url').value;if(!n||!/^https?:\/\//.test(u)){toast('이름과 http 주소를 입력해 줘');return}let a=JSON.parse(localStorage.getItem('mg_favs')||'[]');a.push({name:n,url:u});localStorage.setItem('mg_favs',JSON.stringify(a));renderApp()}
+function openVault(){let pin=$('vault-pin').value;if(!pin)return;let saved=localStorage.getItem('mg_vault_pin')||'0000';if(!localStorage.getItem('mg_vault_pin'))localStorage.setItem('mg_vault_pin',pin);if(pin!==localStorage.getItem('mg_vault_pin')){$('vault-content').textContent='PIN이 맞지 않아.';return}$('vault-content').innerHTML=`<p>보관함이 열렸어.</p><textarea id="vault-note" class="field" placeholder="비밀 메모 (이 브라우저에 저장)">${escapeHtml(localStorage.getItem('mg_vault_note')||'')}</textarea><button class="action" onclick="localStorage.setItem('mg_vault_note',document.getElementById('vault-note').value);toast('보관했어')">저장</button>`}
+function saveLetter(){let x=$('letter-text');if(!x.value.trim())return;letters.unshift(x.value.trim());localStorage.setItem('mg_letters',JSON.stringify(letters));renderApp()}
+</script>
+</body>
+</html>
